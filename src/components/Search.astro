@@ -1,0 +1,50 @@
+<dialog
+  id="search-dialog"
+  class="m-auto w-[min(92vw,40rem)] max-w-none bg-transparent p-0 backdrop:bg-black/45 backdrop:backdrop-blur-sm"
+  aria-label="搜索站点内容"
+>
+  <div class="overflow-hidden rounded-sm border border-border bg-elevated">
+    <div class="flex items-center gap-3 border-b border-border px-4">
+      <svg
+        class="size-4 shrink-0 text-subtle"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <input
+        id="search-input"
+        type="search"
+        placeholder="搜索文章、收集、标签…"
+        autocomplete="off"
+        spellcheck="false"
+        class="h-12 w-full bg-transparent text-sm text-foreground outline-none placeholder:text-subtle"
+      />
+      <button
+        type="button"
+        data-search-close
+        class="rounded-sm border border-border px-1.5 py-0.5 font-mono text-[10px] text-subtle transition hover:text-foreground"
+      >
+        Esc
+      </button>
+    </div>
+
+    <div id="search-results" class="max-h-[60vh] overflow-y-auto overscroll-contain p-2"></div>
+
+    <div class="flex items-center justify-between border-t border-border px-4 py-2.5 text-[11px] text-subtle">
+      <span>↑↓ 选择 · ↵ 打开 · Esc 关闭</span>
+      <span id="search-count"></span>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import { initSearch } from "../scripts/search";
+
+  initSearch();
+</script>

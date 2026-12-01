@@ -1,0 +1,42 @@
+---
+import { SITE } from "../config";
+
+const year = new Date().getFullYear();
+
+const links = [
+  { label: "文章", href: "/blog" },
+  { label: "收藏", href: "/collections" },
+  { label: "归档", href: "/archive" },
+  { label: "关于", href: "/about" },
+  { label: "RSS", href: "/rss.xml" },
+];
+---
+
+<footer class="mt-16 border-t border-border">
+  <div class="container-page flex flex-col items-center justify-between gap-3 py-8 text-xs text-subtle sm:flex-row">
+    <p>
+      © {year} {SITE.title}
+    </p>
+    <nav
+      class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-mono"
+      aria-label="页脚导航"
+    >
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class="transition hover:text-accent hover:underline hover:underline-offset-4"
+        >
+          {link.label}
+        </a>
+      ))}
+      <a
+        href="https://github.com/huijiewei"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition hover:text-accent hover:underline hover:underline-offset-4"
+      >
+        GitHub
+      </a>
+    </nav>
+  </div>
+</footer>

@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://run.huijiewei.com/sitemap-index.xml

@@ -1,0 +1,31 @@
+---
+import type { Collection } from "../lib/content";
+import { formatDate } from "../lib/utils";
+
+interface Props {
+  collection: Collection;
+}
+
+const { collection } = Astro.props;
+const { title, description, category, icon, date, links } = collection.data;
+const href = `/collections/${collection.id}`;
+---
+
+<a href={href} class="group block border-b border-dashed border-border py-5 last:border-none">
+  <div class="flex items-baseline gap-2.5">
+    <span class="shrink-0 text-sm text-subtle" aria-hidden="true">
+      {icon}
+    </span>
+    <h3 class="text-base font-semibold tracking-tight transition group-hover:text-accent">
+      {title}
+    </h3>
+    <span class="ml-auto shrink-0 font-mono text-[11px] text-subtle">{links.length} 条</span>
+  </div>
+  <p class="mt-1 line-clamp-2 text-sm leading-7 text-muted">{description}</p>
+  <div class="mt-1.5 flex flex-wrap items-center gap-x-3 font-mono text-[11px] text-subtle">
+    <span>{category}</span>
+    <span aria-hidden="true">/</span>
+    <span>{formatDate(date)}</span>
+    <span class="text-accent opacity-0 transition group-hover:opacity-100">打开 →</span>
+  </div>
+</a>

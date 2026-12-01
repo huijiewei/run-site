@@ -1,4 +1,6 @@
 engineStrict: true
+lockfile:
+  format: v13
 allowBuilds:
   lefthook: true
 minimumReleaseAge: 600

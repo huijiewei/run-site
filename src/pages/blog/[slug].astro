@@ -1,0 +1,176 @@
+---
+import { render } from "astro:content";
+import PostCard from "../../components/PostCard.astro";
+import TableOfContents from "../../components/TableOfContents.astro";
+import Layout from "../../layouts/Layout.astro";
+import { getPostNeighbours, getRelatedPosts, getPosts, type BlogPost } from "../../lib/content";
+import { formatDate, readingTime, tagHref } from "../../lib/utils";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const { title, description, date, updated, category, tags } = post.data;
+const minutes = readingTime(post.body);
+const { prev, next } = await getPostNeighbours(post);
+const related = await getRelatedPosts(post);
+---
+
+<Layout
+  title={title}
+  description={description}
+  type="article"
+  publishedTime={date}
+  updatedTime={updated}
+  tags={tags}
+>
+  <div class="fixed inset-x-0 top-0 z-50 h-0.5 bg-transparent">
+    <div id="reading-progress" class="h-full w-0 bg-accent transition-[width] duration-150"></div>
+  </div>
+
+  <div class="container-page py-10 sm:py-14">
+    <nav
+      class="flex flex-wrap items-center gap-2 font-mono text-xs text-subtle"
+      aria-label="面包屑"
+    >
+      <a href="/" class="transition hover:text-accent">
+        首页
+      </a>
+      <span aria-hidden="true">/</span>
+      <a href="/blog" class="transition hover:text-accent">
+        文章
+      </a>
+      <span aria-hidden="true">/</span>
+      <span class="text-muted">{category}</span>
+    </nav>
+
+    <header class="mt-6">
+      <div class="flex flex-wrap items-center gap-x-2 font-mono text-[11px] text-subtle">
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        <span aria-hidden="true">/</span>
+        <span>{category}</span>
+        <span aria-hidden="true">/</span>
+        <span>{minutes} 分钟阅读</span>
+        {updated && (
+          <>
+            <span aria-hidden="true">/</span>
+            <span>更新于 {formatDate(updated)}</span>
+          </>
+        )}
+      </div>
+
+      <h1 class="mt-3 text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl">
+        {title}
+      </h1>
+      <p class="mt-3 leading-8 text-muted">{description}</p>
+
+      {tags.length > 0 && (
+        <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs">
+          {tags.map((tag) => (
+            <a href={tagHref(tag)} class="text-subtle transition hover:text-accent">
+              #{tag}
+            </a>
+          ))}
+        </div>
+      )}
+    </header>
+
+    <div class="mt-8 border-t border-border pt-6">
+      <TableOfContents headings={headings} />
+
+      <article class="mt-8 min-w-0">
+        <div class="prose">
+          <Content />
+        </div>
+
+        <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-y border-border py-4">
+          <div class="flex items-center gap-3 font-mono text-xs">
+            <span class="text-subtle">觉得有用？</span>
+            <button
+              type="button"
+              data-copy-link
+              class="inline-flex items-center gap-1.5 rounded-sm border border-border px-2.5 py-1 text-muted transition hover:border-accent hover:text-accent"
+            >
+              <svg
+                class="size-3.5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true"
+              >
+                <rect x="9" y="9" width="11" height="11" rx="1"></rect>
+                <path d="M5 15V5a2 2 0 0 1 2-2h10"></path>
+              </svg>
+              <span data-copy-label>复制链接</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-3 font-mono text-xs text-subtle">
+            <a href="/rss.xml" class="transition hover:text-accent">
+              RSS
+            </a>
+            <span aria-hidden="true">/</span>
+            <a href="/blog" class="transition hover:text-accent">
+              更多文章
+            </a>
+          </div>
+        </div>
+
+        {(prev || next) && (
+          <nav class="mt-8 grid gap-4 sm:grid-cols-2" aria-label="上一篇与下一篇">
+            {prev && (
+              <a href={`/blog/${prev.id}`} class="group">
+                <span class="font-mono text-[11px] text-subtle">← 上一篇</span>
+                <span class="mt-1 block text-sm leading-6 font-medium transition group-hover:text-accent group-hover:underline group-hover:underline-offset-4">
+                  {prev.data.title}
+                </span>
+              </a>
+            )}
+            {next && (
+              <a href={`/blog/${next.id}`} class="group sm:text-right">
+                <span class="font-mono text-[11px] text-subtle">下一篇 →</span>
+                <span class="mt-1 block text-sm leading-6 font-medium transition group-hover:text-accent group-hover:underline group-hover:underline-offset-4">
+                  {next.data.title}
+                </span>
+              </a>
+            )}
+          </nav>
+        )}
+      </article>
+    </div>
+
+    {related.length > 0 && (
+      <section class="mt-14 border-t border-border pt-8">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 class="text-lg font-semibold tracking-tight">继续阅读</h2>
+          <a href="/blog" class="font-mono text-xs text-subtle transition hover:text-accent">
+            全部文章 →
+          </a>
+        </div>
+        <div class="mt-3">
+          {related.map((item) => (
+            <PostCard post={item} />
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</Layout>
+
+<script>
+  import { initCopyButtons, initReadingProgress } from "../../scripts/post";
+
+  initReadingProgress();
+  initCopyButtons();
+</script>

@@ -1,0 +1,67 @@
+---
+import { SITE } from "../config";
+import Layout from "../layouts/Layout.astro";
+
+const stack = ["Astro", "TypeScript", "Tailwind CSS", "Markdown", "GitHub Actions", "RSS"];
+
+const sections = [
+  { label: "文章", value: "src/content/blog，文件名即 URL" },
+  { label: "收藏", value: "src/content/collections，一组外部链接" },
+  { label: "归档", value: "按时间浏览全部文章与收藏集" },
+  { label: "RSS", value: "/rss.xml" },
+];
+---
+
+<Layout title="关于" description={`关于 ${SITE.title}。`}>
+  <div class="container-page">
+    <section class="pt-12 pb-10 sm:pt-16">
+      <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">关于</h1>
+      <p class="mt-5 max-w-2xl leading-8 text-muted">
+        这是一个用 Astro
+        构建的个人站点脚手架，包含博客、收藏和归档。页面、样式和构建流程都已经就位，往
+        <code class="rounded-sm border border-border bg-surface px-1 py-0.5 text-sm">
+          src/content
+        </code>
+        里添加 Markdown 就能开始写。
+      </p>
+    </section>
+
+    <section class="border-t border-border pt-8">
+      <h2 class="text-lg font-semibold tracking-tight">技术栈</h2>
+      <div class="mt-3 flex flex-wrap gap-x-3 gap-y-1.5 font-mono text-xs text-subtle">
+        {stack.map((item) => (
+          <span>{item}</span>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-12 border-t border-border pt-8">
+      <h2 class="text-lg font-semibold tracking-tight">内容结构</h2>
+      <dl class="mt-3 border-t border-border">
+        {sections.map((section) => (
+          <div class="grid gap-1 border-b border-dashed border-border py-3 sm:grid-cols-[5rem_1fr] sm:gap-4">
+            <dt class="font-mono text-xs text-subtle">{section.label}</dt>
+            <dd class="text-sm leading-6 text-muted">{section.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="mt-12 border-t border-border pt-8 pb-4">
+      <h2 class="text-lg font-semibold tracking-tight">链接</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a
+          href="https://github.com/huijiewei"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary"
+        >
+          GitHub ↗
+        </a>
+        <a href="/rss.xml" class="btn-secondary">
+          RSS 订阅
+        </a>
+      </div>
+    </section>
+  </div>
+</Layout>

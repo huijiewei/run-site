@@ -1,0 +1,95 @@
+---
+import { NAV, SITE } from "../config";
+import Search from "./Search.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+
+const { pathname } = Astro.url;
+
+function isActive(href: string): boolean {
+  return href === "/" ? pathname === "/" : pathname.startsWith(href);
+}
+---
+
+<header class="border-b border-border">
+  <div class="container-page flex h-16 items-center gap-6">
+    <a href="/" class="flex shrink-0 items-baseline gap-2">
+      <span class="text-[15px] font-semibold tracking-tight">{SITE.title}</span>
+    </a>
+
+    <nav class="hidden items-center gap-5 text-sm md:flex" aria-label="主导航">
+      {NAV.map((item) => (
+        <a
+          href={item.href}
+          aria-current={isActive(item.href) ? "page" : undefined}
+          class:list={[
+            "transition hover:text-accent hover:underline hover:underline-offset-4",
+            isActive(item.href) ? "font-medium text-foreground" : "text-muted",
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="ml-auto flex items-center gap-1">
+      <button
+        type="button"
+        data-search-open
+        class="inline-flex h-8 items-center gap-2 rounded-sm px-2 text-sm text-muted transition hover:bg-surface hover:text-foreground"
+        aria-label="搜索站点内容"
+      >
+        <svg
+          class="size-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <span class="hidden sm:inline">搜索</span>
+        <kbd class="hidden font-mono text-[10px] text-subtle lg:inline">⌘K</kbd>
+      </button>
+
+      <ThemeToggle />
+
+      <details class="relative md:hidden">
+        <summary
+          class="grid size-8 cursor-pointer list-none place-items-center rounded-sm text-muted transition hover:bg-surface hover:text-foreground"
+          aria-label="打开菜单"
+        >
+          <svg
+            class="size-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </summary>
+        <div class="absolute right-0 mt-2 w-44 rounded-sm border border-border bg-elevated p-1.5">
+          {NAV.map((item) => (
+            <a
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              class:list={[
+                "block rounded-sm px-3 py-2 text-sm transition hover:bg-surface",
+                isActive(item.href) ? "font-medium text-foreground" : "text-muted",
+              ]}
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <Search />
+</header>
