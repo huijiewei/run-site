@@ -49,6 +49,15 @@ const fullTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} · ${SITE
         }
       })();
     </script>
+    <style is:inline>
+      @view-transition {
+        navigation: auto;
+      }
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation-duration: 0.18s;
+      }
+    </style>
     <SEO
       title={fullTitle}
       description={description}
