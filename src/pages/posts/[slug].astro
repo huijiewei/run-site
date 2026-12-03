@@ -3,7 +3,7 @@ import { render } from "astro:content";
 import PostCard from "../../components/PostCard.astro";
 import TableOfContents from "../../components/TableOfContents.astro";
 import Layout from "../../layouts/Layout.astro";
-import { getPostNeighbours, getRelatedPosts, getPosts, type BlogPost } from "../../lib/content";
+import { getPostNeighbours, getRelatedPosts, getPosts, type Post } from "../../lib/content";
 import { formatDate, readingTime, tagHref } from "../../lib/utils";
 
 export async function getStaticPaths() {
@@ -16,7 +16,7 @@ export async function getStaticPaths() {
 }
 
 interface Props {
-  post: BlogPost;
+  post: Post;
 }
 
 const { post } = Astro.props;
@@ -48,7 +48,7 @@ const related = await getRelatedPosts(post);
         首页
       </a>
       <span aria-hidden="true">/</span>
-      <a href="/blog" class="transition hover:text-accent">
+      <a href="/posts" class="transition hover:text-accent">
         文章
       </a>
       <span aria-hidden="true">/</span>
@@ -117,11 +117,7 @@ const related = await getRelatedPosts(post);
             </button>
           </div>
           <div class="flex items-center gap-3 font-mono text-xs text-subtle">
-            <a href="/rss.xml" class="transition hover:text-accent">
-              RSS
-            </a>
-            <span aria-hidden="true">/</span>
-            <a href="/blog" class="transition hover:text-accent">
+            <a href="/posts" class="transition hover:text-accent">
               更多文章
             </a>
           </div>
@@ -130,7 +126,7 @@ const related = await getRelatedPosts(post);
         {(prev || next) && (
           <nav class="mt-8 grid gap-4 sm:grid-cols-2" aria-label="上一篇与下一篇">
             {prev && (
-              <a href={`/blog/${prev.id}`} class="group">
+              <a href={`/posts/${prev.id}`} class="group">
                 <span class="font-mono text-[11px] text-subtle">← 上一篇</span>
                 <span class="mt-1 block text-sm leading-6 font-medium transition group-hover:text-accent group-hover:underline group-hover:underline-offset-4">
                   {prev.data.title}
@@ -138,7 +134,7 @@ const related = await getRelatedPosts(post);
               </a>
             )}
             {next && (
-              <a href={`/blog/${next.id}`} class="group sm:text-right">
+              <a href={`/posts/${next.id}`} class="group sm:text-right">
                 <span class="font-mono text-[11px] text-subtle">下一篇 →</span>
                 <span class="mt-1 block text-sm leading-6 font-medium transition group-hover:text-accent group-hover:underline group-hover:underline-offset-4">
                   {next.data.title}
@@ -154,7 +150,7 @@ const related = await getRelatedPosts(post);
       <section class="mt-14 border-t border-border pt-8">
         <div class="flex items-baseline justify-between gap-4">
           <h2 class="text-lg font-semibold tracking-tight">继续阅读</h2>
-          <a href="/blog" class="font-mono text-xs text-subtle transition hover:text-accent">
+          <a href="/posts" class="font-mono text-xs text-subtle transition hover:text-accent">
             全部文章 →
           </a>
         </div>

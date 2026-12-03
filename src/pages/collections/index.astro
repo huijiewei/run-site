@@ -55,6 +55,7 @@ const categories = COLLECTION_CATEGORY_ORDER.filter((category) =>
         ))}
       </div>
 
+      <h2 class="sr-only">收藏列表</h2>
       <div class="mt-6" data-collection-list>
         {collections.map((collection) => (
           <div data-collection-category={collection.data.category}>
@@ -70,7 +71,7 @@ const categories = COLLECTION_CATEGORY_ORDER.filter((category) =>
         条目均来自实际使用，而非简单汇总。收录标准是确实用过，并且仍然值得保留。清单会定期维护，失效或不再使用的条目将被移除。
       </p>
       <a
-        href="/blog/hello-world"
+        href="/posts/hello-world"
         class="mt-3 inline-block font-mono text-sm text-accent underline underline-offset-4"
       >
         了解本站结构 →

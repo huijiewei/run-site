@@ -2,6 +2,7 @@
 import PostCard from "../../../components/PostCard.astro";
 import Layout from "../../../layouts/Layout.astro";
 import { getPosts } from "../../../lib/content";
+import { tagSlug } from "../../../lib/tags";
 import { tagHref, uniqueTags } from "../../../lib/utils";
 
 export async function getStaticPaths() {
@@ -9,7 +10,7 @@ export async function getStaticPaths() {
   const tags = uniqueTags(posts);
 
   return tags.map(({ tag }) => ({
-    params: { tag },
+    params: { slug: tagSlug(tag) },
     props: { tag },
   }));
 }
@@ -27,7 +28,7 @@ const tags = uniqueTags(allPosts);
 <Layout title={`标签：${tag}`} description={`所有带有「${tag}」标签的文章。`}>
   <div class="container-page">
     <section class="border-b border-border pt-12 pb-8 sm:pt-16">
-      <a href="/blog" class="font-mono text-xs text-subtle transition hover:text-accent">
+      <a href="/posts" class="font-mono text-xs text-subtle transition hover:text-accent">
         ← 返回全部文章
       </a>
       <h1 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">#{tag}</h1>
@@ -35,6 +36,7 @@ const tags = uniqueTags(allPosts);
     </section>
 
     <div class="py-8">
+      <h2 class="sr-only">文章列表</h2>
       {posts.map((post) => (
         <PostCard post={post} />
       ))}

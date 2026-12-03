@@ -38,7 +38,7 @@ const years = [...new Set(posts.map((post) => post.data.date.getFullYear()))].so
                     {formatShortDate(post.data.date).slice(5)}
                   </time>
                   <a
-                    href={`/blog/${post.id}`}
+                    href={`/posts/${post.id}`}
                     class="text-sm font-medium transition hover:text-accent hover:underline hover:underline-offset-4"
                   >
                     {post.data.title}

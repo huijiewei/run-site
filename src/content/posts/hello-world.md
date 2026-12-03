@@ -1,6 +1,6 @@
 ---
 title: "这个站是怎么组织的"
-description: "一个最小可用的 Astro 博客脚手架：目录结构、内容集合和写作约定。"
+description: "一个最小可用的 Astro 站点脚手架：目录结构、内容集合和写作约定。"
 date: 2026-11-29
 category: "工程"
 tags: ["Astro", "脚手架", "写作"]
@@ -14,7 +14,7 @@ featured: true
 ```text
 src/
 ├─ content/
-│  ├─ blog/          # 文章
+│  ├─ posts/         # 文章
 │  └─ collections/   # 收藏集
 ├─ pages/            # 路由
 ├─ components/       # 页面组件
@@ -25,7 +25,7 @@ src/
 
 ## 写一篇新文章
 
-在 `src/content/blog` 新建一个 Markdown 文件，文件名就是 URL：
+在 `src/content/posts` 新建一个 Markdown 文件，文件名就是 URL：
 
 ```yaml
 ---
@@ -63,7 +63,7 @@ links:
 
 - 站内链接不带尾斜杠，`trailingSlash` 已设为 `never`。
 - 颜色、字体和间距都在 `src/styles/global.css` 的语义令牌里，改一处即可全站生效。
-- 新页面默认继承布局、深浅色模式、RSS 和站点地图。
+- 新页面默认继承布局、深浅色模式和站点地图。
 
 > 脚手架的意义不是功能多，而是删掉内容之后，结构还站得住。
 

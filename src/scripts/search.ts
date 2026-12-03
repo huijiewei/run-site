@@ -1,5 +1,5 @@
 interface SearchItem {
-  type: "文章" | "收集";
+  type: "文章" | "收藏";
   title: string;
   description: string;
   url: string;

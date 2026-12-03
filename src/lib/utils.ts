@@ -1,3 +1,5 @@
+import { tagSlug } from "./tags";
+
 const dateFormatter = new Intl.DateTimeFormat("zh-CN", {
   year: "numeric",
   month: "long",
@@ -49,7 +51,7 @@ export function stripMarkdown(markdown = ""): string {
 }
 
 export function tagHref(tag: string): string {
-  return `/blog/tag/${encodeURIComponent(tag)}`;
+  return `/posts/tag/${tagSlug(tag)}`;
 }
 
 export function hostname(url: string): string {

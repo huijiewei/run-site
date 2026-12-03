@@ -1,16 +1,16 @@
 ---
-import type { BlogPost } from "../lib/content";
+import type { Post } from "../lib/content";
 import { formatDate, formatShortDate, readingTime, tagHref } from "../lib/utils";
 
 interface Props {
-  post: BlogPost;
+  post: Post;
   variant?: "featured" | "default";
 }
 
 const { post, variant = "default" } = Astro.props;
 const { title, description, date, category, tags } = post.data;
 const minutes = readingTime(post.body);
-const href = `/blog/${post.id}`;
+const href = `/posts/${post.id}`;
 ---
 
 {variant === "featured" ? (

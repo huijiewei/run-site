@@ -2,13 +2,12 @@
 import { SITE } from "../config";
 import Layout from "../layouts/Layout.astro";
 
-const stack = ["Astro", "TypeScript", "Tailwind CSS", "Markdown", "GitHub Actions", "RSS"];
+const stack = ["Astro", "TypeScript", "Tailwind CSS", "Markdown", "GitHub Actions"];
 
 const sections = [
-  { label: "文章", value: "src/content/blog，文件名即 URL" },
+  { label: "文章", value: "src/content/posts，文件名即 URL" },
   { label: "收藏", value: "src/content/collections，一组外部链接" },
   { label: "归档", value: "按时间浏览全部文章与收藏集" },
-  { label: "RSS", value: "/rss.xml" },
 ];
 ---
 
@@ -18,7 +17,7 @@ const sections = [
       <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">关于</h1>
       <p class="mt-5 max-w-2xl leading-8 text-muted">
         这是一个用 Astro
-        构建的个人站点脚手架，包含博客、收藏和归档。页面、样式和构建流程都已经就位，往
+        构建的个人站点脚手架，包含文章、收藏和归档。页面、样式和构建流程都已经就位，往
         <code class="rounded-sm border border-border bg-surface px-1 py-0.5 text-sm">
           src/content
         </code>
@@ -57,9 +56,6 @@ const sections = [
           class="btn-primary"
         >
           GitHub ↗
-        </a>
-        <a href="/rss.xml" class="btn-secondary">
-          RSS 订阅
         </a>
       </div>
     </section>

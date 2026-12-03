@@ -19,10 +19,10 @@ const tags = uniqueTags(posts).slice(0, 12);
     <section class="pt-12 pb-10 sm:pt-16">
       <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{SITE.title}</h1>
       <p class="mt-5 max-w-2xl leading-8 text-muted">
-        一个用 Astro 构建的个人站点，包含博客、收藏和归档。内容用 Markdown 写，构建时生成静态页面。
+        一个用 Astro 构建的个人站点，包含文章、收藏和归档。内容用 Markdown 写，构建时生成静态页面。
       </p>
       <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-sm">
-        <a href="/blog" class="text-accent underline underline-offset-4">
+        <a href="/posts" class="text-accent underline underline-offset-4">
           开始阅读 →
         </a>
         <a
@@ -30,12 +30,6 @@ const tags = uniqueTags(posts).slice(0, 12);
           class="text-muted transition hover:text-accent hover:underline hover:underline-offset-4"
         >
           收藏
-        </a>
-        <a
-          href="/rss.xml"
-          class="text-muted transition hover:text-accent hover:underline hover:underline-offset-4"
-        >
-          RSS
         </a>
         <a
           href="/about"
@@ -49,7 +43,7 @@ const tags = uniqueTags(posts).slice(0, 12);
     <section class="border-t border-border pt-8">
       <div class="flex items-baseline justify-between gap-4">
         <h2 class="text-lg font-semibold tracking-tight">最近文章</h2>
-        <a href="/blog" class="font-mono text-xs text-subtle transition hover:text-accent">
+        <a href="/posts" class="font-mono text-xs text-subtle transition hover:text-accent">
           全部 {posts.length} 篇 →
         </a>
       </div>

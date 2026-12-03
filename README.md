@@ -8,7 +8,7 @@
 
 - [Astro](https://astro.build) 7 + 内容集合（Content Layer，`glob()` loader）
 - [Tailwind CSS](https://tailwindcss.com) v4（语义色令牌 + `.dark` 暗色模式）
-- `@astrojs/rss`、`@astrojs/sitemap`
+- `@astrojs/sitemap`
 - 无前端框架，交互全部是原生脚本（搜索、目录高亮、阅读进度、代码复制、主题切换）
 
 ## 目录结构
@@ -18,19 +18,18 @@ src/
 ├── config.ts              # 站点信息、导航、分类顺序
 ├── content.config.ts      # 文章与合集的 frontmatter 校验规则
 ├── content/
-│   ├── blog/              # 文章（Markdown，含一篇示例）
+│   ├── posts/             # 文章（Markdown，含一篇示例）
 │   └── collections/       # 收藏合集（Markdown + links 列表，含一个示例）
 ├── layouts/Layout.astro   # 页面骨架、主题初始化、SEO
 ├── components/            # Header / Footer / 卡片 / 搜索 / 目录 / SEO
 ├── lib/content.ts         # 内容查询：排序、精选、上下篇、相关推荐
 ├── pages/
 │   ├── index.astro        # 首页
-│   ├── blog/              # 文章列表、详情、标签页
+│   ├── posts/             # 文章列表、详情、标签页
 │   ├── collections/       # 合集列表、详情
 │   ├── archive.astro      # 时间归档
 │   ├── about.astro        # 关于
 │   ├── 404.astro
-│   ├── rss.xml.ts         # RSS
 │   ├── search.json.ts     # 站内搜索数据
 │   └── sitemap（由集成生成）
 └── styles/global.css      # 设计令牌、排版、组件样式
@@ -38,7 +37,9 @@ src/
 
 ## 写一篇新文章
 
-在 `src/content/blog/` 新建 `.md` 文件，文件名即 URL（`my-post.md` → `/blog/my-post`）：
+在 `src/content/posts/` 新建 `.md` 文件，文件名即 URL（`my-post.md` → `/posts/my-post`）。
+
+标签路径使用英文小写连字符形式，中文标签需要在 `src/lib/tags.ts` 里补充英文 slug（如「写作」→ `/posts/tag/writing`）。
 
 ```yaml
 ---
@@ -83,8 +84,6 @@ pnpm build         # 构建到 dist/
 pnpm preview       # 预览构建结果
 pnpm lint          # oxlint
 pnpm format        # oxfmt 格式化
-pnpm og            # 重新生成 public/og-default.png 社交分享图
-pnpm icons         # 重新生成 favicon 与 PWA 图标
 ```
 
 ## 部署
@@ -94,7 +93,5 @@ pnpm icons         # 重新生成 favicon 与 PWA 图标
 ## 说明
 
 - 站内搜索由 `src/pages/search.json.ts` 在构建时生成索引，搜索弹窗按需请求，不依赖第三方服务。
-- 社交分享图由 `scripts/generate-og.mjs` 用 sharp 绘制，改标题或配色后执行 `pnpm og`。
-- favicon、PWA 图标与 `manifest.webmanifest` 由 `pnpm icons` 和 `src/pages/manifest.webmanifest.ts` 生成。
 - `src/content/` 下只保留了一篇文章和一个收藏集作为示例，可直接替换成自己的记录。
 - 站内链接与 canonical 均不带尾斜杠（`trailingSlash: "never"`），部署时需要服务器把无斜杠路径映射到对应的 `index.html`。
