@@ -1,8 +1,26 @@
 {
-  "extends": "@resolid/config/tsconfig/base.json",
+  "$schema": "https://json.schemastore.org/tsconfig",
   "include": [".astro/types.d.ts", "src/**/*", "*.config.ts"],
   "exclude": ["dist"],
   "compilerOptions": {
-    "allowImportingTsExtensions": true
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+    "noEmit": true,
+
+    "target": "es2022",
+    "isolatedModules": true,
+    "erasableSyntaxOnly": true,
+
+    "strict": true,
+    "noImplicitOverride": true,
+    "noUncheckedIndexedAccess": true,
+
+    "allowJs": true,
+    "allowImportingTsExtensions": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+
+    "lib": ["es2022", "dom"]
   }
 }
